@@ -74,6 +74,27 @@
   .bp-l{filter:blur(2px)}
   .bp-s{filter:blur(1.4px)}
 
+  /* botão Versão Telegram */
+  .tg{display:inline-flex;align-items:center;gap:12px;background:#229ED9;color:#fff;text-decoration:none;font-weight:900;
+    font-size:18px;letter-spacing:.03em;padding:10px 30px 10px 12px;border-radius:999px;box-shadow:0 12px 34px rgba(34,158,217,.45);transition:transform .15s}
+  .tg:hover{transform:translateY(-2px) scale(1.02)}
+  .tg img{width:46px;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+  .tg-row{margin-top:14px}
+  .tg-ou{display:block;font-size:12px;color:var(--muted);letter-spacing:.12em;margin:14px 0 10px}
+  .offer .tg{width:100%;justify-content:center}
+  .tg-obs{display:block;margin-top:8px;font-size:13px;color:var(--muted);font-style:italic}
+
+  /* faixas TUDO NO SIGILO */
+  .sigilo{background:#000;border-top:2px solid var(--red);border-bottom:2px solid var(--red);overflow:hidden;padding:18px 0;position:relative;z-index:2}
+  .sigilo .trilho{display:flex;width:max-content;animation:corre 28s linear infinite}
+  .sigilo.rev .trilho{animation-direction:reverse}
+  .sigilo span{font-family:'Bebas Neue';font-weight:400;font-size:clamp(64px,10vw,130px);line-height:1;white-space:nowrap;padding-right:60px;color:#fff;letter-spacing:.02em}
+  .sigilo span:nth-child(even) b{color:transparent;-webkit-text-stroke:2px var(--red2)}
+  .sigilo span b{font-weight:400}
+  .sigilo i{font-style:normal}
+  @keyframes corre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.sigilo .trilho{animation:none}}
+
   /* faixa de impacto entre o topo e a dor */
   .faixa{position:relative;z-index:5;background:var(--red);transform:skewY(-2.5deg);margin:-26px 0 -26px;padding:30px 20px;
     box-shadow:0 0 60px rgba(227,18,43,.55),0 20px 40px rgba(0,0,0,.5)}
@@ -252,6 +273,7 @@ const CONFIG = {
     </div>
 
     <a class="cta js-cta" href="#oferta">Quero meu guia agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="tg-row"><span class="tg-ou">OU</span><a class="tg" href="https://botgram.club/guiassa" target="_blank" rel="noopener"><img src="img/telegram.png" alt="Telegram">VERSÃO TELEGRAM</a><span class="tg-obs">*com versão em PDF inclusa</span></div>
     <div class="trust">
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>Acesso imediato</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Funciona no celular</span>
@@ -298,6 +320,8 @@ const CONFIG = {
   </div>
 </section>
 
+<div class="sigilo" aria-label="Tudo no sigilo"><div class="trilho"><span><b>TUDO NO SIGILO</b> <i>🤫</i></span><span><b>TUDO NO SIGILO</b> <i>🤫</i></span><span><b>TUDO NO SIGILO</b> <i>🤫</i></span><span><b>TUDO NO SIGILO</b> <i>🤫</i></span><span><b>TUDO NO SIGILO</b> <i>🤫</i></span><span><b>TUDO NO SIGILO</b> <i>🤫</i></span><span><b>TUDO NO SIGILO</b> <i>🤫</i></span><span><b>TUDO NO SIGILO</b> <i>🤫</i></span></div></div>
+
 <!-- ================= O QUE VOCÊ RECEBE ================= -->
 <section class="center">
   <div class="wrap">
@@ -336,6 +360,7 @@ const CONFIG = {
       <div class="timer-l">A promoção de lançamento termina em:</div>
       <div class="timer"><div><b id="th">00</b><span>horas</span></div><div><b id="tm">00</b><span>min</span></div><div><b id="ts">00</b><span>seg</span></div></div>
       <a class="cta js-cta" href="#oferta" style="width:100%;justify-content:center">Quero meu guia agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="tg-ou">OU</span><a class="tg" href="https://botgram.club/guiassa" target="_blank" rel="noopener"><img src="img/telegram.png" alt="Telegram">VERSÃO TELEGRAM</a><span class="tg-obs">*com versão em PDF inclusa</span>
       <div class="secure"><span>🔒 Compra 100% segura</span><span>🤫 Compra discreta</span><span>📲 PDF no celular</span></div>
     </div>
   </div>
@@ -353,6 +378,8 @@ const CONFIG = {
     </div>
   </div>
 </section>
+
+<div class="sigilo rev" aria-label="Tudo no sigilo"><div class="trilho"><span><b>TUDO NO SIGILO</b> <i>🤫</i></span><span><b>TUDO NO SIGILO</b> <i>🤫</i></span><span><b>TUDO NO SIGILO</b> <i>🤫</i></span><span><b>TUDO NO SIGILO</b> <i>🤫</i></span><span><b>TUDO NO SIGILO</b> <i>🤫</i></span><span><b>TUDO NO SIGILO</b> <i>🤫</i></span><span><b>TUDO NO SIGILO</b> <i>🤫</i></span><span><b>TUDO NO SIGILO</b> <i>🤫</i></span></div></div>
 
 <!-- ================= FAQ ================= -->
 <section class="alt">
@@ -377,6 +404,7 @@ const CONFIG = {
     <h2 class="h2 rv">Chegue sabendo<br><em>exatamente onde ir</em></h2>
     <p class="lead rv" style="margin-bottom:30px">Sua viagem é curta. Não perca nenhuma noite procurando.</p>
     <a class="cta js-cta rv" href="#oferta">Quero meu guia agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="tg-row"><span class="tg-ou">OU</span><a class="tg" href="https://botgram.club/guiassa" target="_blank" rel="noopener"><img src="img/telegram.png" alt="Telegram">VERSÃO TELEGRAM</a><span class="tg-obs">*com versão em PDF inclusa</span></div>
   </div>
 </section>
 
