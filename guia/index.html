@@ -95,6 +95,22 @@
   @keyframes corre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @media (prefers-reduced-motion:reduce){.sigilo .trilho{animation:none}}
 
+  /* depoimentos */
+  .depos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,360px));justify-content:center;gap:16px;margin-top:40px;text-align:left}
+  .depo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+  .depo .stars{color:var(--y99);letter-spacing:2px;font-size:16px}
+  .depo p{margin:0;font-size:15px;line-height:1.55;color:#eee}
+  .depo p::before{content:"“"}.depo p::after{content:"”"}
+  .depo .print{border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:#000}
+  .depo .print img{width:100%;display:block}
+  .depo .who{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-top:auto}
+  .depo .av{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none}
+  .depo .who b{color:var(--text);display:block;font-size:14px}
+  .depo .ok{color:#3ecf6e;font-weight:700;font-size:12px}
+  .zoom{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+  .zoom.on{display:flex}
+  .zoom img{max-width:100%;max-height:100%;border-radius:12px}
+
   /* faixa de impacto entre o topo e a dor */
   .faixa{position:relative;z-index:5;background:var(--red);transform:skewY(-2.5deg);margin:-26px 0 -26px;padding:30px 20px;
     box-shadow:0 0 60px rgba(227,18,43,.55),0 20px 40px rgba(0,0,0,.5)}
@@ -252,6 +268,19 @@ const CONFIG = {
   checkout: "https://pay.kiwify.com.br/lrY80d9", // link do checkout (Kiwify)
   garantiaDias: 7
 };
+/* =====================================================================
+   DEPOIMENTOS DE QUEM COMPROU
+   Enquanto a lista estiver vazia, a seção não aparece no site.
+   Cada depoimento pode ser TEXTO, PRINT (imagem) ou os dois:
+     { nome: "Lucas", cidade: "São Paulo", estrelas: 5,
+       texto: "O guia salvou minha viagem…",
+       print: "img/depoimentos/depoimento-1.jpg" }
+   Dica: use só o primeiro nome ou as iniciais, e desfoque a foto/nome
+   do contato nos prints, para preservar o sigilo do cliente.
+   ===================================================================== */
+const DEPOIMENTOS = [
+  { nome: "E.", estrelas: 5, print: "img/depoimentos/depoimento-1.jpg" },
+];
 </script>
 
 <!-- ================= HERO ================= -->
@@ -273,7 +302,6 @@ const CONFIG = {
     </div>
 
     <a class="cta js-cta" href="#oferta">Quero meu guia agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <div class="tg-row"><span class="tg-ou">OU</span><a class="tg" href="https://botgram.club/guiassa" target="_blank" rel="noopener"><img src="img/telegram.png" alt="Telegram">VERSÃO TELEGRAM</a><span class="tg-obs">*com versão em PDF inclusa</span></div>
     <div class="trust">
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>Acesso imediato</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Funciona no celular</span>
@@ -316,7 +344,7 @@ const CONFIG = {
       <div class="step rv"><div class="n">2</div><h3>Abra no celular</h3><p>É um PDF leve: salve no celular e consulte quando quiser.</p></div>
       <div class="step rv"><div class="n">3</div><h3>Escolha e vá</h3><p>Toque no endereço e chegue sem decorar nada.</p></div>
     </div>
-    <div style="margin-top:44px" class="rv"><a class="cta js-cta" href="#oferta">Quero meu guia agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div style="margin-top:44px" class="rv"><a class="cta js-cta" href="#oferta">Quero meu PDF agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
@@ -341,6 +369,16 @@ const CONFIG = {
   </div>
 </section>
 
+<!-- ================= DEPOIMENTOS (aparece só quando houver depoimentos) ================= -->
+<section class="center" id="depoimentos" hidden>
+  <div class="wrap">
+    <div class="kicker rv">Quem já usou</div>
+    <h2 class="h2 rv">Quem comprou, <em>aprovou</em></h2>
+    <div class="depos" id="lista-depos"></div>
+  </div>
+</section>
+<div class="zoom" id="zoom"><img alt=""></div>
+
 <!-- ================= OFERTA ================= -->
 <section class="alt" id="oferta">
   <div class="wrap">
@@ -360,7 +398,6 @@ const CONFIG = {
       <div class="timer-l">A promoção de lançamento termina em:</div>
       <div class="timer"><div><b id="th">00</b><span>horas</span></div><div><b id="tm">00</b><span>min</span></div><div><b id="ts">00</b><span>seg</span></div></div>
       <a class="cta js-cta" href="#oferta" style="width:100%;justify-content:center">Quero meu guia agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <span class="tg-ou">OU</span><a class="tg" href="https://botgram.club/guiassa" target="_blank" rel="noopener"><img src="img/telegram.png" alt="Telegram">VERSÃO TELEGRAM</a><span class="tg-obs">*com versão em PDF inclusa</span>
       <div class="secure"><span>🔒 Compra 100% segura</span><span>🤫 Compra discreta</span><span>📲 PDF no celular</span></div>
     </div>
   </div>
@@ -403,13 +440,11 @@ const CONFIG = {
     <div class="kicker rv">Vem pra Salvador?</div>
     <h2 class="h2 rv">Chegue sabendo<br><em>exatamente onde ir</em></h2>
     <p class="lead rv" style="margin-bottom:30px">Sua viagem é curta. Não perca nenhuma noite procurando.</p>
-    <a class="cta js-cta rv" href="#oferta">Quero meu guia agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <div class="tg-row"><span class="tg-ou">OU</span><a class="tg" href="https://botgram.club/guiassa" target="_blank" rel="noopener"><img src="img/telegram.png" alt="Telegram">VERSÃO TELEGRAM</a><span class="tg-obs">*com versão em PDF inclusa</span></div>
+    <a class="cta js-cta rv" href="#oferta">Quero meu PDF agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 
 <footer>
-  <div class="adult">+18</div>
   <div>Conteúdo destinado exclusivamente a maiores de 18 anos.</div>
   <div style="margin-top:6px">© <span id="ano"></span> Guia <span class="bp bp-s">Pegação</span> Salvador. Todos os direitos reservados.</div>
 </footer>
@@ -438,6 +473,26 @@ document.querySelectorAll(".offer .js-cta").forEach(a => a.href = CONFIG.checkou
 document.getElementById("ano").textContent = new Date().getFullYear();
 
 
+/* depoimentos: monta a seção a partir da lista DEPOIMENTOS */
+(() => {
+  const L = (typeof DEPOIMENTOS !== "undefined" ? DEPOIMENTOS : []).filter(d => d && (d.texto || d.print));
+  if (!L.length) return;
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  document.getElementById("lista-depos").innerHTML = L.map(d => {
+    const n = Math.max(0, Math.min(5, d.estrelas ?? 5));
+    const ini = (d.nome || "C").trim().charAt(0).toUpperCase();
+    return `<div class="depo rv">
+      ${n ? `<div class="stars">${"★".repeat(n)}${"☆".repeat(5 - n)}</div>` : ""}
+      ${d.print ? `<div class="print" data-src="${esc(d.print)}"><img src="${esc(d.print)}" alt="Depoimento de ${esc(d.nome || "cliente")}" loading="lazy"></div>` : ""}
+      ${d.texto ? `<p>${esc(d.texto)}</p>` : ""}
+      <div class="who"><div class="av">${esc(ini)}</div><div><b>${esc(d.nome || "Cliente")}</b>${d.cidade ? esc(d.cidade) + " · " : ""}<span class="ok">✓ comprou o guia</span></div></div>
+    </div>`;
+  }).join("");
+  document.getElementById("depoimentos").hidden = false;
+  const z = document.getElementById("zoom");
+  document.querySelectorAll(".depo .print").forEach(p => p.addEventListener("click", () => { z.querySelector("img").src = p.dataset.src; z.classList.add("on"); }));
+  z.addEventListener("click", () => z.classList.remove("on"));
+})();
 /* contador até a meia-noite (renova todo dia) */
 (() => {
   const pad = n => String(n).padStart(2, "0");
