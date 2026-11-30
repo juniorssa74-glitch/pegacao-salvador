@@ -14,9 +14,16 @@ const KEEP_SECONDS = 400 * 24 * 3600; // guarda ~13 meses
 const MAX_BUTTONS_PER_DAY = 150;       // trava contra lixo
 
 function db() {
-  const url = (process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '').trim().replace(/\/+$/, '');
-  const token = (process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || '').trim();
-  return url && token ? { url, token } : null;
+  // aceita os nomes padrão e também os com prefixo (ex.: MEUBANCO_KV_REST_API_URL)
+  const env = process.env;
+  const pick = (ends) => {
+    for (const e of ends) if (env[e]) return env[e];
+    for (const k of Object.keys(env)) for (const e of ends) if (k.endsWith('_' + e) && env[k]) return env[k];
+    return '';
+  };
+  const url = pick(['KV_REST_API_URL', 'UPSTASH_REDIS_REST_URL']).trim().replace(/\/+$/, '');
+  const token = pick(['KV_REST_API_TOKEN', 'UPSTASH_REDIS_REST_TOKEN']).trim();
+  return /^https:\/\//.test(url) && token ? { url, token } : null;
 }
 async function pipeline(cfg, cmds) {
   const r = await fetch(cfg.url + '/pipeline', {
