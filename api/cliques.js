@@ -16,7 +16,7 @@ function db() {
   };
   const url = pick(['KV_REST_API_URL', 'UPSTASH_REDIS_REST_URL']).trim().replace(/\/+$/, '');
   const token = pick(['KV_REST_API_TOKEN', 'UPSTASH_REDIS_REST_TOKEN']).trim();
-  return /^https:\/\//.test(url) && token ? { url, token } : null;
+  return /^https?:\/\//.test(url) && token ? { url, token } : null;
 }
 async function pipeline(cfg, cmds) {
   const r = await fetch(cfg.url + '/pipeline', {
@@ -80,14 +80,17 @@ module.exports = async function handler(req, res) {
   const list = [];
   for (let i = 0; i < days; i++) list.push(new Date(now - i * 86400000).toISOString().slice(0, 10));
   try {
-    const out = await pipeline(cfg, list.map((d) => ['HGETALL', 'cl:' + d]));
+    const cmds = [];
+    list.forEach((d) => { cmds.push(['HGETALL', 'd:' + d]); cmds.push(['HGETALL', 'cl:' + d]); });
+    const out = await pipeline(cfg, cmds);
     const result = list.map((d, i) => {
-      const arr = (out[i] && out[i].result) || [];
-      const c = {};
-      for (let j = 0; j + 1 < arr.length; j += 2) c[arr[j]] = +arr[j + 1] || 0;
-      return { d, c };
+      const f = {};
+      const add = (arr, pre) => { for (let j = 0; j + 1 < arr.length; j += 2) f[pre + arr[j]] = (f[pre + arr[j]] || 0) + (+arr[j + 1] || 0); };
+      add((out[2 * i] && out[2 * i].result) || [], '');
+      add((out[2 * i + 1] && out[2 * i + 1].result) || [], 'b|'); // formato antigo (só botões)
+      return { d, f };
     });
-    return send(res, 200, { ok: true, hoje: list[0], dias: result });
+    return send(res, 200, { ok: true, v: 2, hoje: list[0], dias: result });
   } catch (e) {
     return send(res, 502, { error: 'db_error' });
   }

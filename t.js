@@ -12,10 +12,44 @@
   var guia = /^\/guia(\/|$)/.test(location.pathname);
   var PREFIX = guia ? 'Guia · ' : '';
 
+  /* de onde a pessoa veio (calculado uma vez por aba e lembrado nas outras páginas) */
+  var ORIG = (function () {
+    var saved = '';
+    try { saved = sessionStorage.getItem('ps_o') || ''; } catch (e) {}
+    if (saved) return saved;
+    var o = '', q = new URLSearchParams(location.search);
+    var tag = (q.get('o') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+    var known = { instagram: 'Instagram', ig: 'Instagram', facebook: 'Facebook', fb: 'Facebook', x: 'X / Twitter',
+      twitter: 'X / Twitter', whatsapp: 'WhatsApp', wa: 'WhatsApp', zap: 'WhatsApp', telegram: 'Telegram', tg: 'Telegram',
+      tiktok: 'TikTok', google: 'Google' };
+    var ua = navigator.userAgent || '';
+    var ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).host.toLowerCase() : ''; } catch (e) {}
+    if (tag) o = known[tag] || 'Link: ' + tag;
+    else if (/Instagram/i.test(ua)) o = 'Instagram';
+    else if (/FBAN|FBAV|FB_IAB/i.test(ua)) o = 'Facebook';
+    else if (/musical_ly|Bytedance|TikTok/i.test(ua)) o = 'TikTok';
+    else if (/Telegram/i.test(ua)) o = 'Telegram';
+    else if (!ref) o = 'Direto';
+    else if (ref === location.host.toLowerCase()) o = 'Site principal';
+    else if (/instagram\./.test(ref)) o = 'Instagram';
+    else if (/facebook\.|fb\.me|fb\.com/.test(ref)) o = 'Facebook';
+    else if (/^t\.co$|(^|\.)x\.com$|twitter\./.test(ref)) o = 'X / Twitter';
+    else if (/whatsapp|wa\.me|l\.wl\.co/.test(ref)) o = 'WhatsApp';
+    else if (/^t\.me$|telegram/.test(ref)) o = 'Telegram';
+    else if (/tiktok/.test(ref)) o = 'TikTok';
+    else if (/(^|\.)google\./.test(ref)) o = 'Google';
+    else if (/bing\./.test(ref)) o = 'Bing';
+    else if (/duckduckgo|yahoo|yandex|ecosia|brave\.com/.test(ref)) o = 'Outro buscador';
+    else o = 'Outro site';
+    try { sessionStorage.setItem('ps_o', o); } catch (e) {}
+    return o;
+  })();
+
   function send(k) {
     k = String(k || '').replace(/\s+/g, ' ').trim().slice(0, 60);
     if (!k) return;
-    var body = JSON.stringify({ k: k });
+    var body = JSON.stringify({ k: k, o: ORIG });
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain' }))) return;
     } catch (e) {}
