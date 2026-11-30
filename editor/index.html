@@ -918,6 +918,7 @@ function buildSite(c,M){
   s+='<style>\n'+siteCss(D)+'\n</style>\n';
   s+=D.gate.on?'<script>try{if(localStorage.getItem(\'ps18\')===\'1\')document.documentElement.classList.add(\'ok\')}catch(e){}<\/script>\n':'<script>document.documentElement.classList.add(\'ok\')<\/script>\n';
   if(D.analytics)s+='<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};<\/script>\n<script defer src="/_vercel/insights/script.js"><\/script>\n';
+  s+='<script defer src="/t.js"><\/script>\n';
   s+='</head>\n<body>\n'+markup(D,{});
   s+='\n<script type="application/json" id="ps-data">'+j(D)+'<\/script>\n<script type="application/json" id="ps-media">'+j(out)+'<\/script>\n<script>\n('+psRuntime.toString()+')(JSON.parse(document.getElementById(\'ps-data\').textContent),JSON.parse(document.getElementById(\'ps-media\').textContent),document,{icons:'+j(ICON_SVGS)+'});\n<\/script>\n</body>\n</html>\n';
   return s;
