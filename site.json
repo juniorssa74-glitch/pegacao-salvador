@@ -7,6 +7,7 @@
   "logo": "/img/m_logo.jpg",
   "noindex": true,
   "analytics": true,
+  "nudge": true,
   "counter": {
     "on": true,
     "key": "psalvador_x7k2q9vm4t"
@@ -40,6 +41,7 @@
       },
       "enter": "Entrar:",
       "show": "Mostrar",
+      "startCard": 1,
       "cards": [
         {
           "pill": "GRUPO PAGO",
@@ -196,6 +198,7 @@
       },
       "enter": "Join:",
       "show": "Show",
+      "startCard": 1,
       "cards": [
         {
           "pill": "PAID GROUP",
@@ -341,6 +344,7 @@
       },
       "enter": "Entrar:",
       "show": "Mostrar",
+      "startCard": 1,
       "cards": [
         {
           "pill": "GRUPO DE PAGO",

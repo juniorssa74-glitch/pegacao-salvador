@@ -15,7 +15,82 @@
   var FLAGS = {"pt":"<rect width=\"24\" height=\"24\" fill=\"#009c3b\"/><path d=\"M12 4.2 21 12l-9 7.8L3 12z\" fill=\"#ffdf00\"/><circle cx=\"12\" cy=\"12\" r=\"4.3\" fill=\"#002776\"/><path d=\"M7.9 11.1c2.8-.6 5.7-.2 8.2 1.2\" stroke=\"#ffffff\" stroke-width=\".9\" fill=\"none\"/>","en":"<rect width=\"24\" height=\"24\" fill=\"#ffffff\"/><rect y=\"0.000\" width=\"24\" height=\"1.846\" fill=\"#b22234\"/><rect y=\"3.692\" width=\"24\" height=\"1.846\" fill=\"#b22234\"/><rect y=\"7.385\" width=\"24\" height=\"1.846\" fill=\"#b22234\"/><rect y=\"11.077\" width=\"24\" height=\"1.846\" fill=\"#b22234\"/><rect y=\"14.769\" width=\"24\" height=\"1.846\" fill=\"#b22234\"/><rect y=\"18.462\" width=\"24\" height=\"1.846\" fill=\"#b22234\"/><rect y=\"22.154\" width=\"24\" height=\"1.846\" fill=\"#b22234\"/><rect width=\"11\" height=\"12.923\" fill=\"#3c3b6e\"/><circle cx=\"2\" cy=\"2.2\" r=\".55\" fill=\"#ffffff\"/><circle cx=\"5.5\" cy=\"2.2\" r=\".55\" fill=\"#ffffff\"/><circle cx=\"9\" cy=\"2.2\" r=\".55\" fill=\"#ffffff\"/><circle cx=\"2\" cy=\"5.2\" r=\".55\" fill=\"#ffffff\"/><circle cx=\"5.5\" cy=\"5.2\" r=\".55\" fill=\"#ffffff\"/><circle cx=\"9\" cy=\"5.2\" r=\".55\" fill=\"#ffffff\"/><circle cx=\"2\" cy=\"8.2\" r=\".55\" fill=\"#ffffff\"/><circle cx=\"5.5\" cy=\"8.2\" r=\".55\" fill=\"#ffffff\"/><circle cx=\"9\" cy=\"8.2\" r=\".55\" fill=\"#ffffff\"/><circle cx=\"2\" cy=\"11.2\" r=\".55\" fill=\"#ffffff\"/><circle cx=\"5.5\" cy=\"11.2\" r=\".55\" fill=\"#ffffff\"/><circle cx=\"9\" cy=\"11.2\" r=\".55\" fill=\"#ffffff\"/>","es":"<rect width=\"24\" height=\"24\" fill=\"#aa151b\"/><rect y=\"6\" width=\"24\" height=\"12\" fill=\"#f1bf00\"/>"};
   var CARD_ICONS = {"tg":"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ff4545\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.7l3.1-15.2c.2-1-.8-1.8-1.9-1.6z\"/><path d=\"m7.5 14.1 9.6-6.3-7.4 7.6\"/></svg>","pin":"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ff4545\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21.5s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z\"/><circle cx=\"12\" cy=\"10.5\" r=\"2.4\"/></svg>","wa":"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ff4545\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 20.5 5 16.2A8.5 8.5 0 1 1 8 19.2z\"/><path d=\"M9 8.6c0 3.4 2.8 6.3 6.3 6.3l1.2-1.5-2-1-1 .9c-1-.4-2.2-1.6-2.6-2.6l.9-1-1-2z\"/></svg>"};
   var SOC_ICONS = {"ig":"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\".6\" fill=\"#fff\"/></svg>","x":"<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4l16 16M20 4 4 20\"/></svg>","link":"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1\"/><path d=\"M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1\"/></svg>"};
-  var RUNTIME = "(function(){\n  var gate=document.getElementById('gate');\n  try{ if(localStorage.getItem('ps_18')==='1'||localStorage.getItem('ps18')==='1') gate.hidden=true; }catch(e){}\n  document.getElementById('gate-yes').addEventListener('click',function(){ try{localStorage.setItem('ps_18','1');localStorage.setItem('ps18','1')}catch(e){} gate.hidden=true; });\n\n  var gear=document.getElementById('gear'), menu=document.getElementById('menu');\n  gear.addEventListener('click',function(ev){ ev.stopPropagation(); var o=menu.hidden; menu.hidden=!o; gear.setAttribute('aria-expanded',String(o)); });\n  document.addEventListener('click',function(ev){ if(!menu.hidden && !menu.contains(ev.target)){ menu.hidden=true; gear.setAttribute('aria-expanded','false'); }});\n  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ try{localStorage.setItem('ps_lang',a.dataset.lang)}catch(e){} }); });\n\n  var stage=document.getElementById('stage'), cards=[].slice.call(stage.querySelectorAll('.card')), n=cards.length;\n  var active=Math.min(1,n-1), sx=null, sy=null, swiped=false;\n  function render(){\n    cards.forEach(function(c,i){\n      var d=i-active, ad=Math.abs(d), s=d<0?-1:1, tf, op=1, fl='none';\n      if(ad===0){ tf='translateX(0) scale(1)'; }\n      else if(ad===1){ tf='translateX('+(s*150)+'px) translateZ(-120px) rotateY('+(-s*22)+'deg) scale(.82)'; op=.9; fl='brightness(.6)'; }\n      else { tf='translateX('+(s*250)+'px) translateZ(-260px) rotateY('+(-s*30)+'deg) scale(.66)'; op=ad===2?.55:0; fl='brightness(.45)'; }\n      c.style.transform=tf; c.style.opacity=op; c.style.filter=fl; c.style.zIndex=10-ad;\n      c.classList.toggle('on',ad===0);\n      var link=c.querySelector('a.hit'), btn=c.querySelector('button.hit');\n      link.hidden=ad!==0; btn.hidden=ad===0;\n      c.setAttribute('aria-hidden',ad>1?'true':'false');\n      link.tabIndex=ad===0?0:-1; btn.tabIndex=ad===1?0:-1;\n      c.querySelector('.pos').textContent= ad===0 ? stage.dataset.tap : (i+1)+'/'+n;\n    });\n  }\n  function go(i){ active=Math.max(0,Math.min(n-1,i)); render(); }\n  cards.forEach(function(c,i){\n    c.querySelector('button.hit').addEventListener('click',function(){ if(!swiped) go(i); });\n    c.querySelector('a.hit').addEventListener('click',function(ev){ if(swiped){ ev.preventDefault(); } });\n    c.addEventListener('pointerdown',function(){ c.classList.add('open'); });\n  });\n  function release(){ cards.forEach(function(c){ c.classList.remove('open'); }); }\n  stage.addEventListener('pointerdown',function(ev){ sx=ev.clientX; sy=ev.clientY; swiped=false; });\n  stage.addEventListener('pointerup',function(ev){\n    release(); if(sx==null) return;\n    var dx=ev.clientX-sx, dy=ev.clientY-sy; sx=null;\n    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ swiped=true; setTimeout(function(){swiped=false},350); go(active+(dx<0?1:-1)); }\n  });\n  stage.addEventListener('pointercancel',function(){ release(); sx=null; });\n  stage.addEventListener('pointerleave',release);\n  stage.addEventListener('keydown',function(ev){ if(ev.key==='ArrowRight'){go(active+1)} else if(ev.key==='ArrowLeft'){go(active-1)} });\n  render();\n})();";
+  /* ---- código que roda na página (portão de 18 anos, menu de idiomas e carrossel) ---- */
+  /* o carrossel lê do <section id="stage">: data-start (card que começa no meio) e data-nudge (1 = mexer os cards ao abrir) */
+  var RUNTIME = [
+    "(function(){",
+    "  var gate=document.getElementById('gate');",
+    "  try{ if(localStorage.getItem('ps_18')==='1'||localStorage.getItem('ps18')==='1') gate.hidden=true; }catch(e){}",
+    "  document.getElementById('gate-yes').addEventListener('click',function(){ try{localStorage.setItem('ps_18','1');localStorage.setItem('ps18','1')}catch(e){} gate.hidden=true; nudgeSoon(); });",
+    "",
+    "  var gear=document.getElementById('gear'), menu=document.getElementById('menu');",
+    "  gear.addEventListener('click',function(ev){ ev.stopPropagation(); var o=menu.hidden; menu.hidden=!o; gear.setAttribute('aria-expanded',String(o)); });",
+    "  document.addEventListener('click',function(ev){ if(!menu.hidden && !menu.contains(ev.target)){ menu.hidden=true; gear.setAttribute('aria-expanded','false'); }});",
+    "  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ try{localStorage.setItem('ps_lang',a.dataset.lang)}catch(e){} }); });",
+    "",
+    "  var stage=document.getElementById('stage'), cards=[].slice.call(stage.querySelectorAll('.card')), n=cards.length;",
+    "  if(!n) return;",
+    "  var active=parseInt(stage.dataset.start,10); if(!(active>=0&&active<n)) active=Math.min(1,n-1);",
+    "  var sx=null, sy=null, swiped=false, touched=false;",
+    "  var reduce=false; try{ reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}",
+    "  /* off: deslocamento extra (px) de todos os cards, usado pela animação de abertura */",
+    "  function render(off){",
+    "    off=off||0;",
+    "    cards.forEach(function(c,i){",
+    "      var d=i-active, ad=Math.abs(d), s=d<0?-1:1, tf, op=1, fl='none';",
+    "      if(ad===0){ tf='translateX('+off+'px) scale(1)'; }",
+    "      else if(ad===1){ tf='translateX('+(s*150+off)+'px) translateZ(-120px) rotateY('+(-s*22)+'deg) scale(.82)'; op=.9; fl='brightness(.6)'; }",
+    "      else { tf='translateX('+(s*250+off)+'px) translateZ(-260px) rotateY('+(-s*30)+'deg) scale(.66)'; op=ad===2?.55:0; fl='brightness(.45)'; }",
+    "      c.style.transform=tf; c.style.opacity=op; c.style.filter=fl; c.style.zIndex=10-ad;",
+    "      c.classList.toggle('on',ad===0);",
+    "      var link=c.querySelector('a.hit'), btn=c.querySelector('button.hit');",
+    "      link.hidden=ad!==0; btn.hidden=ad===0;",
+    "      c.setAttribute('aria-hidden',ad>1?'true':'false');",
+    "      link.tabIndex=ad===0?0:-1; btn.tabIndex=ad===1?0:-1;",
+    "      c.querySelector('.pos').textContent= ad===0 ? stage.dataset.tap : (i+1)+'/'+n;",
+    "    });",
+    "  }",
+    "  function go(i){ touched=true; active=Math.max(0,Math.min(n-1,i)); render(); }",
+    "  cards.forEach(function(c,i){",
+    "    c.querySelector('button.hit').addEventListener('click',function(){ if(!swiped) go(i); });",
+    "    c.querySelector('a.hit').addEventListener('click',function(ev){ if(swiped){ ev.preventDefault(); } });",
+    "    c.addEventListener('pointerdown',function(){ c.classList.add('open'); });",
+    "  });",
+    "  function release(){ cards.forEach(function(c){ c.classList.remove('open'); }); }",
+    "  /* arrastar com o dedo (celular) ou clicando e arrastando (computador) */",
+    "  stage.addEventListener('pointerdown',function(ev){ touched=true; sx=ev.clientX; sy=ev.clientY; swiped=false; });",
+    "  stage.addEventListener('pointerup',function(ev){",
+    "    release(); if(sx==null) return;",
+    "    var dx=ev.clientX-sx, dy=ev.clientY-sy; sx=null;",
+    "    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ swiped=true; setTimeout(function(){swiped=false},350); go(active+(dx<0?1:-1)); }",
+    "  });",
+    "  stage.addEventListener('pointercancel',function(){ release(); sx=null; });",
+    "  stage.addEventListener('pointerleave',release);",
+    "  /* dois dedos para o lado no mousepad (ou Shift + rodinha do mouse): um card por gesto */",
+    "  var acc=0, locked=false, wt=null;",
+    "  stage.addEventListener('wheel',function(ev){",
+    "    var k=ev.deltaMode===1?16:ev.deltaMode===2?400:1, dx=ev.deltaX*k, dy=ev.deltaY*k;",
+    "    if(!dx&&ev.shiftKey){ dx=dy; dy=0; }",
+    "    if(Math.abs(dx)<=Math.abs(dy)) return;",
+    "    ev.preventDefault(); touched=true;",
+    "    clearTimeout(wt); wt=setTimeout(function(){ acc=0; locked=false; },160);",
+    "    if(locked) return;",
+    "    acc+=dx;",
+    "    if(Math.abs(acc)>30){ locked=true; go(active+(acc>0?1:-1)); acc=0; }",
+    "  },{passive:false});",
+    "  stage.addEventListener('keydown',function(ev){ if(ev.key==='ArrowRight'){go(active+1)} else if(ev.key==='ArrowLeft'){go(active-1)} });",
+    "  render();",
+    "",
+    "  /* ao abrir: os cards dão uma mexida para mostrar que dá para deslizar (para se a pessoa tocar) */",
+    "  var nudged=false;",
+    "  function nudgeSoon(){",
+    "    if(nudged||reduce||stage.dataset.nudge!=='1'||n<2) return; nudged=true;",
+    "    var dir=active<n-1?-1:1, steps=[[700,dir*56],[1150,0],[1550,dir*56],[2000,0]];",
+    "    steps.forEach(function(s){ setTimeout(function(){ if(!touched) render(s[1]); },s[0]); });",
+    "  }",
+    "  if(gate.hidden) nudgeSoon();",
+    "})();"
+  ].join('\n');
   var COUNTER = "/* contador de visitas: mesmo serviço e mesma chave do site antigo (%KEY%) */\n(function(){\n  var K='%KEY%',B='https://countapi.mileshilliard.com/api/v1/';\n  var cnt=document.getElementById('cnt'),nn=document.getElementById('n');if(!cnt||!nn)return;\n  var counted=false;try{counted=sessionStorage.getItem('ps_hit')==='1'}catch(e){}\n  fetch(B+(counted?'get/':'hit/')+K).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){\n    var v=[d.value,d.count,d.visit,d.hits].find(function(x){return typeof x==='number'});\n    if(v===undefined)return;\n    try{sessionStorage.setItem('ps_hit','1')}catch(e){}\n    nn.textContent=v.toLocaleString('%LOCALE%');cnt.hidden=false;\n  }).catch(function(){});\n})();";
 
   var LANGS = [
@@ -41,6 +116,12 @@
     return 'href="' + a(u) + '"' + (isExternal(u) ? ' target="_blank" rel="noopener"' : '');
   }
   function color(c, d) { return /^#[0-9a-f]{3,8}$/i.test(String(c || '')) ? c : d; }
+  /* card que aparece no meio quando a página abre (padrão: o 2º, como no layout original) */
+  function startOf(p) {
+    var n = (p.cards || []).length, s = parseInt(p.startCard, 10);
+    if (!(s >= 0 && s < n)) s = Math.min(1, Math.max(0, n - 1));
+    return s;
+  }
   function langOf(code) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === code) return LANGS[i]; return null; }
   function flag(code, size, suffix) {
     var id = 'fc' + code + suffix;
@@ -92,7 +173,8 @@
       '</nav>\n</div>\n<header>\n',
       '<div class="brand"><img src="' + a(src(logo)) + '" alt="Logo ' + a(full) + '"><div class="wm"><span class="p">' + t(brand.p) + '</span><span class="s">' + t(brand.s) + '</span></div></div>\n',
       '<p class="tag-line">' + t(p.tagline) + '</p>\n</header>\n',
-      '<section class="stage" id="stage" aria-label="' + a(p.stageLabel) + '" data-tap="' + a(p.tapHint) + '" tabindex="0">\n');
+      '<section class="stage" id="stage" aria-label="' + a(p.stageLabel) + '" data-tap="' + a(p.tapHint) + '" data-start="' + startOf(p) + '"' +
+        ' data-nudge="' + ((opts.preview ? opts.nudge : site.nudge !== false) ? '1' : '0') + '" tabindex="0">\n');
 
     (p.cards || []).forEach(function (c) {
       var icon = CARD_ICONS[c.icon] || '';
@@ -152,7 +234,7 @@
   var PREVIEW_JS = "document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('a[href]');if(!x)return;e.preventDefault();" +
     "try{parent.postMessage({ps:'link',href:x.getAttribute('href')},'*')}catch(_){}} ,true);";
 
-  var api = { LANGS: LANGS, render: render, safeUrl: safeUrl, CARD_ICON_NAMES: CARD_ICON_NAMES, SOC_ICON_NAMES: SOC_ICON_NAMES };
+  var api = { LANGS: LANGS, render: render, startOf: startOf, safeUrl: safeUrl, CARD_ICON_NAMES: CARD_ICON_NAMES, SOC_ICON_NAMES: SOC_ICON_NAMES };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.PSTemplate = api;
 })(this);
