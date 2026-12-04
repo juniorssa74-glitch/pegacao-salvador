@@ -370,6 +370,19 @@ function buildForm(){
     ]},function(){return {label:'Nova categoria',sub:gd.posters[0]?gd.posters[0].sub:'',img:'/img/g1.jpg',url:gd.posters[0]?gd.posters[0].url:''}},'Adicionar categoria')
   ]));
 
+  var rv=p.reviews;
+  f.appendChild(box('Depoimentos do PDF','abaixo das imagens do guia',[
+    el('p',{class:'hint',text:'Esta parte só aparece no site quando houver pelo menos 1 depoimento com texto. Use só depoimentos reais, com autorização de quem escreveu.'}),
+    check('Mostrar esta parte',rv,'on',true),
+    el('div',{class:'row'},[field('Texto pequeno (vermelho)',rv,'eye'),field('Título',rv,'title')]),
+    list(rv.items,S.lang+':rev',function(x){return (x.name||'Sem nome')+(x.text?' — '+x.text.slice(0,30):'')},function(x,retitle){return [
+      field('Depoimento',x,'text',{multi:true,onInput:retitle}),
+      el('div',{class:'row'},[field('Nome (ou só a inicial)',x,'name',{onInput:retitle}),field('Detalhe (opcional)',x,'detail',{ph:'ex.: comprou em março'})]),
+      select('Estrelas',x,'stars',{'5':'★★★★★ (5)','4':'★★★★ (4)','3':'★★★ (3)','0':'Sem estrelas'})
+    ]},function(){return {stars:'5',text:'',name:'',detail:''}},'Adicionar depoimento'),
+    el('div',{class:'row'},[field('Botão embaixo (vazio = sem botão)',rv,'cta'),field('Link do botão',rv,'ctaUrl',{url:true,ph:'https://...'})])
+  ]));
+
   var so=p.social;
   f.appendChild(box('Redes sociais','',[
     check('Mostrar esta parte',so,'on',true),
@@ -485,6 +498,7 @@ function problems(){
     if(!p.cards.length)out.push(n+'não há nenhum card.');
     p.cards.forEach(function(c,i){var e=urlProblem(c.url,true);if(e)out.push(n+'card '+(i+1)+' ('+(c.name||'sem nome')+'): '+e);if(!c.name)out.push(n+'card '+(i+1)+' está sem nome.')});
     if(p.guide.on!==false)p.guide.posters.forEach(function(x,i){var e=urlProblem(x.url,true);if(e)out.push(n+'categoria '+(i+1)+' ('+x.label+'): '+e)});
+    if(p.reviews.on!==false&&p.reviews.cta&&p.reviews.items.some(function(x){return x.text&&x.text.trim()})){var e=urlProblem(p.reviews.ctaUrl,true);if(e)out.push(n+'botão dos depoimentos: '+e)}
     if(p.social.on!==false)p.social.items.forEach(function(x,i){var e=urlProblem(x.url,true);if(e)out.push(n+'rede '+(i+1)+' ('+x.name+'): '+e)});
     var e=urlProblem(p.gate.noUrl,true);if(e)out.push(n+'confirmação de 18 anos: '+e);
   });
@@ -597,6 +611,7 @@ function start(site,sha){
     var p=S.site.pages[L.code]=S.site.pages[L.code]||clone(S.site.pages.pt);
     p.cards=p.cards||[];p.gate=p.gate||{};
     p.guide=p.guide||{};p.guide.posters=p.guide.posters||[];
+    p.reviews=p.reviews||{};p.reviews.items=p.reviews.items||[];
     p.social=p.social||{};p.social.items=p.social.items||[];
     p.faq=p.faq||{};p.faq.items=p.faq.items||[];
   });

@@ -136,6 +136,14 @@
           }
         ]
       },
+      "reviews": {
+        "on": true,
+        "eye": "Quem comprou o PDF",
+        "title": "O que dizem do guia",
+        "items": [],
+        "cta": "Quero o guia em PDF",
+        "ctaUrl": "https://pay.kiwify.com.br/lrY80d9"
+      },
       "social": {
         "eye": "Siga a gente",
         "items": [
@@ -283,6 +291,14 @@
           }
         ]
       },
+      "reviews": {
+        "on": true,
+        "eye": "From PDF buyers",
+        "title": "What people say about the guide",
+        "items": [],
+        "cta": "Get the PDF guide",
+        "ctaUrl": "https://pay.kiwify.com.br/lrY80d9"
+      },
       "social": {
         "eye": "Follow us",
         "items": [
@@ -429,6 +445,14 @@
             "url": "https://pay.kiwify.com.br/lrY80d9"
           }
         ]
+      },
+      "reviews": {
+        "on": true,
+        "eye": "Quien compró el PDF",
+        "title": "Lo que dicen de la guía",
+        "items": [],
+        "cta": "Quiero la guía en PDF",
+        "ctaUrl": "https://pay.kiwify.com.br/lrY80d9"
       },
       "social": {
         "eye": "Síguenos",
