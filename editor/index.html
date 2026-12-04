@@ -340,7 +340,7 @@ function buildForm(){
     headExtra:function(c,i){var on=T.startOf(p)===i;return el('button',{class:'ibtn',type:'button','aria-pressed':on?'true':'false',title:on?'Este card começa no meio':'Fazer este card começar no meio','aria-label':'Começar no meio',style:on?'background:var(--red);border-color:var(--red);color:#fff':'',text:'★',onclick:function(){p.startCard=i;changed(true)}})}};
   f.appendChild(box('Cards do carrossel','os botões principais',[
     arrangement(p),
-    el('div',{class:'row'},[check('Mexer os cards quando a página abre (mostra que dá para deslizar)',S.site,'nudge',true),
+    el('div',{class:'row'},[check('Ao abrir a página, fingir um deslize para o próximo card e voltar (mostra que dá para deslizar)',S.site,'nudge',true),
       el('div',null,[el('button',{class:'btn sm',type:'button',text:'▶ Ver a animação na prévia',onclick:function(){if(document.body.dataset.view==='form'&&matchMedia('(max-width:980px)').matches)document.body.dataset.view='preview';renderPreview(true)}})])]),
     list(p.cards,S.lang+':cards',function(c){return c.name},function(c,retitle){
       var presets=el('div',{class:'pill-presets'});

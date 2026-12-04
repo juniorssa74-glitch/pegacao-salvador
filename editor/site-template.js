@@ -16,7 +16,7 @@
   var CARD_ICONS = {"tg":"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ff4545\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.7l3.1-15.2c.2-1-.8-1.8-1.9-1.6z\"/><path d=\"m7.5 14.1 9.6-6.3-7.4 7.6\"/></svg>","pin":"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ff4545\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21.5s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z\"/><circle cx=\"12\" cy=\"10.5\" r=\"2.4\"/></svg>","wa":"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ff4545\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 20.5 5 16.2A8.5 8.5 0 1 1 8 19.2z\"/><path d=\"M9 8.6c0 3.4 2.8 6.3 6.3 6.3l1.2-1.5-2-1-1 .9c-1-.4-2.2-1.6-2.6-2.6l.9-1-1-2z\"/></svg>"};
   var SOC_ICONS = {"ig":"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\".6\" fill=\"#fff\"/></svg>","x":"<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4l16 16M20 4 4 20\"/></svg>","link":"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1\"/><path d=\"M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1\"/></svg>"};
   /* ---- código que roda na página (portão de 18 anos, menu de idiomas e carrossel) ---- */
-  /* o carrossel lê do <section id="stage">: data-start (card que começa no meio) e data-nudge (1 = mexer os cards ao abrir) */
+  /* o carrossel lê do <section id="stage">: data-start (card que começa no meio) e data-nudge (1 = fingir um deslize ao abrir) */
   var RUNTIME = [
     "(function(){",
     "  var gate=document.getElementById('gate');",
@@ -81,12 +81,14 @@
     "  stage.addEventListener('keydown',function(ev){ if(ev.key==='ArrowRight'){go(active+1)} else if(ev.key==='ArrowLeft'){go(active-1)} });",
     "  render();",
     "",
-    "  /* ao abrir: os cards dão uma mexida para mostrar que dá para deslizar (para se a pessoa tocar) */",
+    "  /* ao abrir: finge um deslize (vai para o próximo card) e volta, para a pessoa perceber que dá para deslizar.",
+    "     Se a pessoa tocar ou deslizar antes, a animação para e ela assume o controle. */",
     "  var nudged=false;",
     "  function nudgeSoon(){",
     "    if(nudged||reduce||stage.dataset.nudge!=='1'||n<2) return; nudged=true;",
-    "    var dir=active<n-1?-1:1, steps=[[700,dir*56],[1150,0],[1550,dir*56],[2000,0]];",
-    "    steps.forEach(function(s){ setTimeout(function(){ if(!touched) render(s[1]); },s[0]); });",
+    "    var home=active, other=active<n-1?active+1:active-1;",
+    "    setTimeout(function(){ if(!touched){ active=other; render(); } },900);",
+    "    setTimeout(function(){ if(!touched){ active=home; render(); } },2000);",
     "  }",
     "  if(gate.hidden) nudgeSoon();",
     "})();"
