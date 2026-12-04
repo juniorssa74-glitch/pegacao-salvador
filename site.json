@@ -1,0 +1,473 @@
+{
+  "v": 1,
+  "brand": {
+    "p": "Pegação",
+    "s": "Salvador"
+  },
+  "logo": "/img/m_logo.jpg",
+  "noindex": true,
+  "analytics": true,
+  "counter": {
+    "on": true,
+    "key": "psalvador_x7k2q9vm4t"
+  },
+  "media": [
+    "/img/g1.jpg",
+    "/img/g2.jpg",
+    "/img/g3.jpg",
+    "/img/g4.jpg",
+    "/img/g5.jpg",
+    "/img/m_guia.jpg",
+    "/img/m_logo.jpg",
+    "/img/m_wa1.jpg",
+    "/img/m_wa2.jpg"
+  ],
+  "pages": {
+    "pt": {
+      "title": "Pegação Salvador",
+      "description": "Maior e único portal de informações sobre pegação GAY da Bahia.",
+      "ticker": "conteúdo para homens maiores de 18 anos · conteúdo para homens maiores de 18 anos",
+      "tagline": "Maior e único portal de informações sobre pegação GAY da Bahia.",
+      "langLabel": "Idioma",
+      "stageLabel": "Grupos e canais",
+      "tapHint": "Toque para entrar →",
+      "gate": {
+        "q": "VOCÊ TEM MAIS DE 18 ANOS?",
+        "note": "Ao clicar em SIM, você concorda que é maior de 18 anos.",
+        "no": "NÃO",
+        "noUrl": "https://www.google.com",
+        "yes": "SIM"
+      },
+      "enter": "Entrar:",
+      "show": "Mostrar",
+      "cards": [
+        {
+          "pill": "GRUPO PAGO",
+          "pillBg": "#e3121a",
+          "pillFg": "#fff",
+          "icon": "tg",
+          "name": "Grupo no Telegram",
+          "desc": "+900 MACHOS",
+          "foot": "Telegram",
+          "url": "https://t.me/pegssavip_bot",
+          "img": "/img/m_logo.jpg"
+        },
+        {
+          "pill": "GRUPO PAGO $",
+          "pillBg": "#e3121a",
+          "pillFg": "#fff",
+          "icon": "pin",
+          "name": "GUIA SSA",
+          "desc": "Todas as dicas de pegação da cidade",
+          "foot": "Guia",
+          "url": "https://botgram.club/guiassa",
+          "img": "/img/m_guia.jpg"
+        },
+        {
+          "pill": "VERSÃO PDF",
+          "pillBg": "#15803d",
+          "pillFg": "#fff",
+          "icon": "pin",
+          "name": "GUIA SSA",
+          "desc": "Todas as dicas da cidade em PDF, para ler quando quiser",
+          "foot": "PDF",
+          "url": "https://pay.kiwify.com.br/lrY80d9",
+          "img": "/img/m_guia.jpg"
+        },
+        {
+          "pill": "GRATUITO",
+          "pillBg": "#fff",
+          "pillFg": "#000",
+          "icon": "wa",
+          "name": "Grupo no WhatsApp",
+          "desc": "Entrar no grupo",
+          "foot": "WhatsApp",
+          "url": "https://chat.whatsapp.com/EFYmAnf5GgcGJms2JS6XNc?s=cl&p=a&mlu=4&ilr=4",
+          "img": "/img/m_wa1.jpg"
+        },
+        {
+          "pill": "GRATUITO",
+          "pillBg": "#fff",
+          "pillFg": "#000",
+          "icon": "wa",
+          "name": "Grupo no WhatsApp 2",
+          "desc": "Entrar no grupo",
+          "foot": "WhatsApp",
+          "url": "https://chat.whatsapp.com/Fz5LWkZPpgAIj1KokHImiP?s=cl&p=a&mlu=4&ilr=4",
+          "img": "/img/m_wa2.jpg"
+        }
+      ],
+      "guide": {
+        "eye": "Dentro do GUIA SSA",
+        "title": "As dicas da cidade, por categoria",
+        "posters": [
+          {
+            "label": "Banheirão",
+            "sub": "toque para ver",
+            "img": "/img/g1.jpg",
+            "url": "https://botgram.club/guiassa"
+          },
+          {
+            "label": "Praias",
+            "sub": "toque para ver",
+            "img": "/img/g2.jpg",
+            "url": "https://botgram.club/guiassa"
+          },
+          {
+            "label": "Cruising",
+            "sub": "toque para ver",
+            "img": "/img/g3.jpg",
+            "url": "https://botgram.club/guiassa"
+          },
+          {
+            "label": "Saunas",
+            "sub": "toque para ver",
+            "img": "/img/g4.jpg",
+            "url": "https://botgram.club/guiassa"
+          },
+          {
+            "label": "Cruising Bar",
+            "sub": "toque para ver",
+            "img": "/img/g5.jpg",
+            "url": "https://botgram.club/guiassa"
+          }
+        ]
+      },
+      "social": {
+        "eye": "Siga a gente",
+        "items": [
+          {
+            "icon": "ig",
+            "name": "Instagram",
+            "handle": "@encontraodapagina",
+            "url": "https://instagram.com/encontraodapagina/"
+          },
+          {
+            "icon": "x",
+            "name": "X / Twitter",
+            "handle": "@pegssa",
+            "url": "https://x.com/pegssa"
+          }
+        ]
+      },
+      "faq": {
+        "eye": "Dúvidas frequentes",
+        "title": "Antes de entrar",
+        "items": [
+          {
+            "q": "Os grupos são gratuitos?",
+            "a": "Os dois grupos de WhatsApp são gratuitos. O grupo do Telegram e o GUIA SSA são pagos."
+          },
+          {
+            "q": "Como entro no grupo do Telegram?",
+            "a": "Deslize até o card do Telegram e toque nele. O acesso é feito pelo bot @pegssa_bot."
+          },
+          {
+            "q": "O que é o GUIA SSA?",
+            "a": "É o guia com as dicas de pegação da cidade, separado em categorias: Banheirão, Praias, Cruising, Saunas e Cruising Bar."
+          },
+          {
+            "q": "Preciso ter 18 anos?",
+            "a": "Sim. O conteúdo é só para maiores de 18 anos, e o site pede essa confirmação na entrada."
+          },
+          {
+            "q": "Onde acompanho as novidades?",
+            "a": "No Instagram @encontraodapagina e no X @pegssa."
+          }
+        ]
+      },
+      "footer": "© Pegação Salvador · conteúdo só para maiores de 18 anos",
+      "counterLabel": "Total de visitas"
+    },
+    "en": {
+      "title": "Pegação Salvador · English",
+      "description": "The biggest and only portal for GAY cruising info in Bahia.",
+      "ticker": "content for men aged 18 and over · content for men aged 18 and over",
+      "tagline": "The biggest and only portal for GAY cruising info in Bahia.",
+      "langLabel": "Language",
+      "stageLabel": "Groups and channels",
+      "tapHint": "Tap to join →",
+      "gate": {
+        "q": "ARE YOU OVER 18?",
+        "note": "By tapping YES, you confirm that you are 18 or older.",
+        "no": "NO",
+        "noUrl": "https://www.google.com",
+        "yes": "YES"
+      },
+      "enter": "Join:",
+      "show": "Show",
+      "cards": [
+        {
+          "pill": "PAID GROUP",
+          "pillBg": "#e3121a",
+          "pillFg": "#fff",
+          "icon": "tg",
+          "name": "Telegram Group",
+          "desc": "900+ MEN",
+          "foot": "Telegram",
+          "url": "https://t.me/pegssavip_bot",
+          "img": "/img/m_logo.jpg"
+        },
+        {
+          "pill": "PDF VERSION",
+          "pillBg": "#15803d",
+          "pillFg": "#fff",
+          "icon": "pin",
+          "name": "GUIA SSA",
+          "desc": "All the city’s cruising tips in a PDF, to read whenever you like",
+          "foot": "PDF",
+          "url": "https://pay.kiwify.com.br/lrY80d9",
+          "img": "/img/m_guia.jpg"
+        },
+        {
+          "pill": "FREE",
+          "pillBg": "#fff",
+          "pillFg": "#000",
+          "icon": "wa",
+          "name": "WhatsApp Group",
+          "desc": "Join the group",
+          "foot": "WhatsApp",
+          "url": "https://chat.whatsapp.com/EFYmAnf5GgcGJms2JS6XNc?s=cl&p=a&mlu=4&ilr=4",
+          "img": "/img/m_wa1.jpg"
+        },
+        {
+          "pill": "FREE",
+          "pillBg": "#fff",
+          "pillFg": "#000",
+          "icon": "wa",
+          "name": "WhatsApp Group 2",
+          "desc": "Join the group",
+          "foot": "WhatsApp",
+          "url": "https://chat.whatsapp.com/Fz5LWkZPpgAIj1KokHImiP?s=cl&p=a&mlu=4&ilr=4",
+          "img": "/img/m_wa2.jpg"
+        }
+      ],
+      "guide": {
+        "eye": "Inside GUIA SSA",
+        "title": "The city’s tips, by category",
+        "posters": [
+          {
+            "label": "Restrooms",
+            "sub": "tap to see",
+            "img": "/img/g1.jpg",
+            "url": "https://pay.kiwify.com.br/lrY80d9"
+          },
+          {
+            "label": "Beaches",
+            "sub": "tap to see",
+            "img": "/img/g2.jpg",
+            "url": "https://pay.kiwify.com.br/lrY80d9"
+          },
+          {
+            "label": "Cruising",
+            "sub": "tap to see",
+            "img": "/img/g3.jpg",
+            "url": "https://pay.kiwify.com.br/lrY80d9"
+          },
+          {
+            "label": "Saunas",
+            "sub": "tap to see",
+            "img": "/img/g4.jpg",
+            "url": "https://pay.kiwify.com.br/lrY80d9"
+          },
+          {
+            "label": "Cruising Bar",
+            "sub": "tap to see",
+            "img": "/img/g5.jpg",
+            "url": "https://pay.kiwify.com.br/lrY80d9"
+          }
+        ]
+      },
+      "social": {
+        "eye": "Follow us",
+        "items": [
+          {
+            "icon": "ig",
+            "name": "Instagram",
+            "handle": "@encontraodapagina",
+            "url": "https://instagram.com/encontraodapagina/"
+          },
+          {
+            "icon": "x",
+            "name": "X / Twitter",
+            "handle": "@pegssa",
+            "url": "https://x.com/pegssa"
+          }
+        ]
+      },
+      "faq": {
+        "eye": "FAQ",
+        "title": "Before you join",
+        "items": [
+          {
+            "q": "Are the groups free?",
+            "a": "Both WhatsApp groups are free. The Telegram group and the GUIA SSA PDF are paid."
+          },
+          {
+            "q": "How do I join the Telegram group?",
+            "a": "Swipe to the Telegram card and tap it. Access is through the @pegssa_bot bot."
+          },
+          {
+            "q": "What is GUIA SSA?",
+            "a": "It’s the guide to cruising spots around the city, split into categories: Restrooms, Beaches, Cruising, Saunas and Cruising Bar."
+          },
+          {
+            "q": "Do I have to be 18?",
+            "a": "Yes. The content is for adults 18 and over only, and the site asks you to confirm this when you enter."
+          },
+          {
+            "q": "Where can I keep up with news?",
+            "a": "On Instagram @encontraodapagina and on X @pegssa."
+          }
+        ]
+      },
+      "footer": "© Pegação Salvador · content for adults 18+ only",
+      "counterLabel": "Total visits"
+    },
+    "es": {
+      "title": "Pegação Salvador · Español",
+      "description": "El mayor y único portal de información sobre cruising GAY de Bahía.",
+      "ticker": "contenido para hombres mayores de 18 años · contenido para hombres mayores de 18 años",
+      "tagline": "El mayor y único portal de información sobre cruising GAY de Bahía.",
+      "langLabel": "Idioma",
+      "stageLabel": "Grupos y canales",
+      "tapHint": "Toca para entrar →",
+      "gate": {
+        "q": "¿TIENES MÁS DE 18 AÑOS?",
+        "note": "Al tocar SÍ, confirmas que eres mayor de 18 años.",
+        "no": "NO",
+        "noUrl": "https://www.google.com",
+        "yes": "SÍ"
+      },
+      "enter": "Entrar:",
+      "show": "Mostrar",
+      "cards": [
+        {
+          "pill": "GRUPO DE PAGO",
+          "pillBg": "#e3121a",
+          "pillFg": "#fff",
+          "icon": "tg",
+          "name": "Grupo de Telegram",
+          "desc": "+900 MACHOS",
+          "foot": "Telegram",
+          "url": "https://t.me/pegssavip_bot",
+          "img": "/img/m_logo.jpg"
+        },
+        {
+          "pill": "VERSIÓN PDF",
+          "pillBg": "#15803d",
+          "pillFg": "#fff",
+          "icon": "pin",
+          "name": "GUIA SSA",
+          "desc": "Todos los consejos de cruising de la ciudad en PDF, para leer cuando quieras",
+          "foot": "PDF",
+          "url": "https://pay.kiwify.com.br/lrY80d9",
+          "img": "/img/m_guia.jpg"
+        },
+        {
+          "pill": "GRATIS",
+          "pillBg": "#fff",
+          "pillFg": "#000",
+          "icon": "wa",
+          "name": "Grupo de WhatsApp",
+          "desc": "Entrar al grupo",
+          "foot": "WhatsApp",
+          "url": "https://chat.whatsapp.com/EFYmAnf5GgcGJms2JS6XNc?s=cl&p=a&mlu=4&ilr=4",
+          "img": "/img/m_wa1.jpg"
+        },
+        {
+          "pill": "GRATIS",
+          "pillBg": "#fff",
+          "pillFg": "#000",
+          "icon": "wa",
+          "name": "Grupo de WhatsApp 2",
+          "desc": "Entrar al grupo",
+          "foot": "WhatsApp",
+          "url": "https://chat.whatsapp.com/Fz5LWkZPpgAIj1KokHImiP?s=cl&p=a&mlu=4&ilr=4",
+          "img": "/img/m_wa2.jpg"
+        }
+      ],
+      "guide": {
+        "eye": "Dentro del GUIA SSA",
+        "title": "Los consejos de la ciudad, por categoría",
+        "posters": [
+          {
+            "label": "Baños",
+            "sub": "toca para ver",
+            "img": "/img/g1.jpg",
+            "url": "https://pay.kiwify.com.br/lrY80d9"
+          },
+          {
+            "label": "Playas",
+            "sub": "toca para ver",
+            "img": "/img/g2.jpg",
+            "url": "https://pay.kiwify.com.br/lrY80d9"
+          },
+          {
+            "label": "Cruising",
+            "sub": "toca para ver",
+            "img": "/img/g3.jpg",
+            "url": "https://pay.kiwify.com.br/lrY80d9"
+          },
+          {
+            "label": "Saunas",
+            "sub": "toca para ver",
+            "img": "/img/g4.jpg",
+            "url": "https://pay.kiwify.com.br/lrY80d9"
+          },
+          {
+            "label": "Cruising Bar",
+            "sub": "toca para ver",
+            "img": "/img/g5.jpg",
+            "url": "https://pay.kiwify.com.br/lrY80d9"
+          }
+        ]
+      },
+      "social": {
+        "eye": "Síguenos",
+        "items": [
+          {
+            "icon": "ig",
+            "name": "Instagram",
+            "handle": "@encontraodapagina",
+            "url": "https://instagram.com/encontraodapagina/"
+          },
+          {
+            "icon": "x",
+            "name": "X / Twitter",
+            "handle": "@pegssa",
+            "url": "https://x.com/pegssa"
+          }
+        ]
+      },
+      "faq": {
+        "eye": "Preguntas frecuentes",
+        "title": "Antes de entrar",
+        "items": [
+          {
+            "q": "¿Los grupos son gratis?",
+            "a": "Los dos grupos de WhatsApp son gratis. El grupo de Telegram y el PDF del GUIA SSA son de pago."
+          },
+          {
+            "q": "¿Cómo entro al grupo de Telegram?",
+            "a": "Desliza hasta la tarjeta de Telegram y tócala. El acceso es por el bot @pegssa_bot."
+          },
+          {
+            "q": "¿Qué es el GUIA SSA?",
+            "a": "Es la guía con los consejos de cruising de la ciudad, separada por categorías: Baños, Playas, Cruising, Saunas y Cruising Bar."
+          },
+          {
+            "q": "¿Tengo que tener 18 años?",
+            "a": "Sí. El contenido es solo para mayores de 18 años, y el sitio pide esa confirmación al entrar."
+          },
+          {
+            "q": "¿Dónde sigo las novedades?",
+            "a": "En Instagram @encontraodapagina y en X @pegssa."
+          }
+        ]
+      },
+      "footer": "© Pegação Salvador · contenido solo para mayores de 18 años",
+      "counterLabel": "Visitas totales"
+    }
+  }
+}

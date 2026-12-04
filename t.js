@@ -10,7 +10,8 @@
 
   var ENDPOINT = '/api/click';
   var guia = /^\/guia(\/|$)/.test(location.pathname);
-  var PREFIX = guia ? 'Guia · ' : '';
+  var lang = (location.pathname.match(/^\/(en|es)(\/|$)/) || [])[1];
+  var PREFIX = guia ? 'Guia · ' : lang ? lang.toUpperCase() + ' · ' : '';
 
   /* de onde a pessoa veio (calculado uma vez por aba e lembrado nas outras páginas) */
   var ORIG = (function () {
@@ -80,8 +81,20 @@
     var named = ext ? names[norm(el.href)] : '';
 
     /* portão de idade */
-    if (el.id === 'yes') return 'Portão 18+: SIM';
-    if (el.id === 'no') return 'Portão 18+: NÃO';
+    if (el.id === 'yes' || el.id === 'gate-yes') return 'Portão 18+: SIM';
+    if (el.id === 'no' || (el.tagName === 'A' && el.closest('.gbtns'))) return 'Portão 18+: NÃO';
+
+    /* layout novo: card do meio do carrossel (mesmo nome usado nos cards do layout antigo) */
+    if (el.classList.contains('hit')) {
+      if (el.tagName === 'BUTTON') return '';
+      var card = el.closest('.card');
+      return text(card && card.querySelector('.name')) || named || hostOf(el.href);
+    }
+    /* layout novo: categorias do guia, redes sociais e menu de idiomas */
+    if (el.classList.contains('poster') && el.querySelector('.pbox')) return text(el.querySelector('.pbox span')) || hostOf(el.href);
+    if (el.closest('.soc')) return text(el.querySelector('b')) || hostOf(el.href);
+    if (el.closest('#menu')) return 'Idioma: ' + (el.getAttribute('data-lang') || '').toUpperCase();
+    if (el.id === 'gear') return '';
 
     /* cards da seção de grupos */
     if (el.classList.contains('card')) {
