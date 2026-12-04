@@ -102,6 +102,7 @@
       "guide": {
         "eye": "Dentro do GUIA SSA",
         "title": "As dicas da cidade, por categoria",
+        "tap": "Clique para entrar",
         "posters": [
           {
             "label": "Banheirão",
@@ -248,6 +249,7 @@
       "guide": {
         "eye": "Inside GUIA SSA",
         "title": "The city’s tips, by category",
+        "tap": "Click to enter",
         "posters": [
           {
             "label": "Restrooms",
@@ -394,6 +396,7 @@
       "guide": {
         "eye": "Dentro del GUIA SSA",
         "title": "Los consejos de la ciudad, por categoría",
+        "tap": "Haz clic para entrar",
         "posters": [
           {
             "label": "Baños",

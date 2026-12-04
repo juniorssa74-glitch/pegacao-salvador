@@ -362,10 +362,11 @@ function buildForm(){
   f.appendChild(box('Categorias do guia','fileira de imagens',[
     check('Mostrar esta parte',gd,'on',true),
     el('div',{class:'row'},[field('Texto pequeno (vermelho)',gd,'eye'),field('Título',gd,'title')]),
+    field('Aviso no 1º toque',gd,'tap',{help:'Ao tocar numa imagem ela desfoca e mostra este aviso; no 2º toque abre o link.'}),
     list(gd.posters,S.lang+':posters',function(x){return x.label},function(x,retitle){return [
       el('div',{class:'row'},[field('Nome',x,'label',{onInput:retitle}),field('Texto embaixo',x,'sub')]),
       field('Link',x,'url',{url:true,required:true,ph:'https://...'}),
-      imgPick('Imagem (aparece desfocada)',x,'img')
+      imgPick('Imagem',x,'img')
     ]},function(){return {label:'Nova categoria',sub:gd.posters[0]?gd.posters[0].sub:'',img:'/img/g1.jpg',url:gd.posters[0]?gd.posters[0].url:''}},'Adicionar categoria')
   ]));
 

@@ -91,6 +91,7 @@
       return text(card && card.querySelector('.name')) || named || hostOf(el.href);
     }
     /* layout novo: categorias do guia, redes sociais e menu de idiomas */
+    if (el.classList.contains('poster') && el.querySelector('.pbox') && !el.classList.contains('armed')) return ''; /* 1º toque só desfoca */
     if (el.classList.contains('poster') && el.querySelector('.pbox')) return text(el.querySelector('.pbox span')) || hostOf(el.href);
     if (el.closest('.soc')) return text(el.querySelector('b')) || hostOf(el.href);
     if (el.closest('#menu')) return 'Idioma: ' + (el.getAttribute('data-lang') || '').toUpperCase();

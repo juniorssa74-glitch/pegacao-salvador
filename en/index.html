@@ -60,7 +60,11 @@ h2{margin:0;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:36px
 .rail::-webkit-scrollbar{display:none}
 .poster{flex:none;scroll-snap-align:start;width:132px;text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:8px}
 .pbox{position:relative;height:170px;border-radius:16px;border:2px solid var(--smoke);background:#000;overflow:hidden;display:flex;align-items:flex-end;padding:10px}
-.pbox img{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);object-fit:cover;filter:blur(5px) saturate(1.2)}
+.pbox img{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);object-fit:cover;filter:saturate(1.1);transition:filter .3s,transform .3s}
+.poster.armed .pbox{border-color:var(--red)}
+.poster.armed .pbox img{filter:blur(6px) brightness(.55) saturate(1.2);transform:scale(1.06)}
+.pgo{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-family:'Anton',Impact,sans-serif;font-style:normal;font-size:19px;line-height:1.05;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px #000;opacity:0;transform:scale(.9);transition:opacity .25s,transform .25s;pointer-events:none}
+.poster.armed .pgo{opacity:1;transform:none}
 .pbox::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(140,13,19,.25) 0%,rgba(20,0,2,.9) 100%)}
 .pbox span{position:relative;font-family:'Anton',Impact,sans-serif;font-size:22px;line-height:1;text-transform:uppercase}
 .poster small{font-size:12px;font-weight:600;color:var(--mute)}
@@ -142,7 +146,7 @@ footer small{font-size:12px;line-height:16px;font-weight:600;color:var(--mute)}
 </section>
 <section class="sec" id="guia" style="padding-top:8px">
 <div style="display:flex;flex-direction:column;gap:6px;padding:0 24px"><span class="eye">Inside GUIA SSA</span><h2>The city’s tips, by category</h2></div>
-<div class="rail"><a class="poster" href="https://pay.kiwify.com.br/lrY80d9" target="_blank" rel="noopener"><div class="pbox"><img src="/img/g1.jpg" alt="" loading="lazy"><span>Restrooms</span></div><small>tap to see</small></a><a class="poster" href="https://pay.kiwify.com.br/lrY80d9" target="_blank" rel="noopener"><div class="pbox"><img src="/img/g2.jpg" alt="" loading="lazy"><span>Beaches</span></div><small>tap to see</small></a><a class="poster" href="https://pay.kiwify.com.br/lrY80d9" target="_blank" rel="noopener"><div class="pbox"><img src="/img/g3.jpg" alt="" loading="lazy"><span>Cruising</span></div><small>tap to see</small></a><a class="poster" href="https://pay.kiwify.com.br/lrY80d9" target="_blank" rel="noopener"><div class="pbox"><img src="/img/g4.jpg" alt="" loading="lazy"><span>Saunas</span></div><small>tap to see</small></a><a class="poster" href="https://pay.kiwify.com.br/lrY80d9" target="_blank" rel="noopener"><div class="pbox"><img src="/img/g5.jpg" alt="" loading="lazy"><span>Cruising Bar</span></div><small>tap to see</small></a></div>
+<div class="rail"><a class="poster" href="https://pay.kiwify.com.br/lrY80d9" target="_blank" rel="noopener"><div class="pbox"><img src="/img/g1.jpg" alt="" loading="lazy"><em class="pgo">Click to enter</em><span>Restrooms</span></div><small>tap to see</small></a><a class="poster" href="https://pay.kiwify.com.br/lrY80d9" target="_blank" rel="noopener"><div class="pbox"><img src="/img/g2.jpg" alt="" loading="lazy"><em class="pgo">Click to enter</em><span>Beaches</span></div><small>tap to see</small></a><a class="poster" href="https://pay.kiwify.com.br/lrY80d9" target="_blank" rel="noopener"><div class="pbox"><img src="/img/g3.jpg" alt="" loading="lazy"><em class="pgo">Click to enter</em><span>Cruising</span></div><small>tap to see</small></a><a class="poster" href="https://pay.kiwify.com.br/lrY80d9" target="_blank" rel="noopener"><div class="pbox"><img src="/img/g4.jpg" alt="" loading="lazy"><em class="pgo">Click to enter</em><span>Saunas</span></div><small>tap to see</small></a><a class="poster" href="https://pay.kiwify.com.br/lrY80d9" target="_blank" rel="noopener"><div class="pbox"><img src="/img/g5.jpg" alt="" loading="lazy"><em class="pgo">Click to enter</em><span>Cruising Bar</span></div><small>tap to see</small></a></div>
 </section>
 <section class="sec" id="redes" style="padding:48px 24px 0">
 <span class="eye">Follow us</span>
@@ -166,6 +170,15 @@ footer small{font-size:12px;line-height:16px;font-weight:600;color:var(--mute)}
   var gear=document.getElementById('gear'), menu=document.getElementById('menu');
   gear.addEventListener('click',function(ev){ ev.stopPropagation(); var o=menu.hidden; menu.hidden=!o; gear.setAttribute('aria-expanded',String(o)); });
   document.addEventListener('click',function(ev){ if(!menu.hidden && !menu.contains(ev.target)){ menu.hidden=true; gear.setAttribute('aria-expanded','false'); }});
+  /* imagens do guia: 1º toque desfoca e mostra o aviso; 2º toque abre o link */
+  var posters=[].slice.call(document.querySelectorAll('.poster'));
+  function disarm(){ posters.forEach(function(p){ p.classList.remove('armed'); }); }
+  posters.forEach(function(p){ p.addEventListener('click',function(ev){
+    if(!p.classList.contains('armed')){ ev.preventDefault(); disarm(); p.classList.add('armed'); }
+    else setTimeout(disarm,600);
+  }); });
+  document.addEventListener('click',function(ev){ if(!ev.target.closest||!ev.target.closest('.poster')) disarm(); });
+  window.addEventListener('pageshow',disarm);
   menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ try{localStorage.setItem('ps_lang',a.dataset.lang)}catch(e){} }); });
 
   var stage=document.getElementById('stage'), cards=[].slice.call(stage.querySelectorAll('.card')), n=cards.length;
