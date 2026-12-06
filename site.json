@@ -5,7 +5,7 @@
     "s": "Salvador"
   },
   "logo": "/img/m_logo.jpg",
-  "noindex": true,
+  "noindex": false,
   "analytics": true,
   "nudge": true,
   "counter": {
@@ -21,7 +21,8 @@
     "/img/m_guia.jpg",
     "/img/m_logo.jpg",
     "/img/m_wa1.jpg",
-    "/img/m_wa2.jpg"
+    "/img/m_wa2.jpg",
+    "/img/up-20261206-100503-0ycg.jpg"
   ],
   "pages": {
     "pt": {
@@ -41,18 +42,18 @@
       },
       "enter": "Entrar:",
       "show": "Mostrar",
-      "startCard": 1,
+      "startCard": 2,
       "cards": [
         {
-          "pill": "GRUPO PAGO",
-          "pillBg": "#e3121a",
+          "pill": "VERSÃO PDF",
+          "pillBg": "#15803d",
           "pillFg": "#fff",
-          "icon": "tg",
-          "name": "Grupo no Telegram",
-          "desc": "+900 MACHOS",
-          "foot": "Telegram",
-          "url": "https://t.me/pegssavip_bot",
-          "img": "/img/m_logo.jpg"
+          "icon": "pin",
+          "name": "GUIA SSA",
+          "desc": "Todas as dicas da cidade em PDF, para ler quando quiser",
+          "foot": "PDF",
+          "url": "https://pay.kiwify.com.br/lrY80d9",
+          "img": "/img/m_guia.jpg"
         },
         {
           "pill": "GRUPO PAGO $",
@@ -66,15 +67,15 @@
           "img": "/img/m_guia.jpg"
         },
         {
-          "pill": "VERSÃO PDF",
-          "pillBg": "#15803d",
+          "pill": "GRUPO PAGO",
+          "pillBg": "#e3121a",
           "pillFg": "#fff",
-          "icon": "pin",
-          "name": "GUIA SSA",
-          "desc": "Todas as dicas da cidade em PDF, para ler quando quiser",
-          "foot": "PDF",
-          "url": "https://pay.kiwify.com.br/lrY80d9",
-          "img": "/img/m_guia.jpg"
+          "icon": "tg",
+          "name": "Grupo no Telegram",
+          "desc": "+1200 MACHOS",
+          "foot": "Telegram",
+          "url": "https://t.me/pegssavip_bot",
+          "img": "/img/up-20261206-100503-0ycg.jpg"
         },
         {
           "pill": "GRATUITO",
@@ -150,8 +151,8 @@
           {
             "icon": "ig",
             "name": "Instagram",
-            "handle": "@encontraodapagina",
-            "url": "https://instagram.com/encontraodapagina/"
+            "handle": "@guiagay_ssa",
+            "url": "https://www.instagram.com/guiagay_ssa/"
           },
           {
             "icon": "x",
@@ -210,15 +211,15 @@
       "startCard": 1,
       "cards": [
         {
-          "pill": "PAID GROUP",
-          "pillBg": "#e3121a",
-          "pillFg": "#fff",
-          "icon": "tg",
-          "name": "Telegram Group",
-          "desc": "900+ MEN",
-          "foot": "Telegram",
-          "url": "https://t.me/pegssavip_bot",
-          "img": "/img/m_logo.jpg"
+          "pill": "FREE",
+          "pillBg": "#fff",
+          "pillFg": "#000",
+          "icon": "wa",
+          "name": "WhatsApp Group",
+          "desc": "Join the group",
+          "foot": "WhatsApp",
+          "url": "https://chat.whatsapp.com/EFYmAnf5GgcGJms2JS6XNc?s=cl&p=a&mlu=4&ilr=4",
+          "img": "/img/m_wa1.jpg"
         },
         {
           "pill": "PDF VERSION",
@@ -230,17 +231,6 @@
           "foot": "PDF",
           "url": "https://pay.kiwify.com.br/lrY80d9",
           "img": "/img/m_guia.jpg"
-        },
-        {
-          "pill": "FREE",
-          "pillBg": "#fff",
-          "pillFg": "#000",
-          "icon": "wa",
-          "name": "WhatsApp Group",
-          "desc": "Join the group",
-          "foot": "WhatsApp",
-          "url": "https://chat.whatsapp.com/EFYmAnf5GgcGJms2JS6XNc?s=cl&p=a&mlu=4&ilr=4",
-          "img": "/img/m_wa1.jpg"
         },
         {
           "pill": "FREE",
@@ -365,15 +355,15 @@
       "startCard": 1,
       "cards": [
         {
-          "pill": "GRUPO DE PAGO",
-          "pillBg": "#e3121a",
-          "pillFg": "#fff",
-          "icon": "tg",
-          "name": "Grupo de Telegram",
-          "desc": "+900 MACHOS",
-          "foot": "Telegram",
-          "url": "https://t.me/pegssavip_bot",
-          "img": "/img/m_logo.jpg"
+          "pill": "GRATIS",
+          "pillBg": "#fff",
+          "pillFg": "#000",
+          "icon": "wa",
+          "name": "Grupo de WhatsApp",
+          "desc": "Entrar al grupo",
+          "foot": "WhatsApp",
+          "url": "https://chat.whatsapp.com/EFYmAnf5GgcGJms2JS6XNc?s=cl&p=a&mlu=4&ilr=4",
+          "img": "/img/m_wa1.jpg"
         },
         {
           "pill": "VERSIÓN PDF",
@@ -385,17 +375,6 @@
           "foot": "PDF",
           "url": "https://pay.kiwify.com.br/lrY80d9",
           "img": "/img/m_guia.jpg"
-        },
-        {
-          "pill": "GRATIS",
-          "pillBg": "#fff",
-          "pillFg": "#000",
-          "icon": "wa",
-          "name": "Grupo de WhatsApp",
-          "desc": "Entrar al grupo",
-          "foot": "WhatsApp",
-          "url": "https://chat.whatsapp.com/EFYmAnf5GgcGJms2JS6XNc?s=cl&p=a&mlu=4&ilr=4",
-          "img": "/img/m_wa1.jpg"
         },
         {
           "pill": "GRATIS",
